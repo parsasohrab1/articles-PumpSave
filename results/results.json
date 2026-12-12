@@ -1,0 +1,59 @@
+{
+  "product": "pumpsave",
+  "trl_claim": "TRL5 \u2014 integrated prototype validated on real UCI hydraulic-systems efficiency signals (SE/CE/CP) in a relevant operational-replay environment (cycle-stream efficiency lower-bound alerts with latency/drift/failure-case reporting), with external validation on OPSD household heat-pump load and CIRA centrifugal-pump operating days (Zenodo 10.5281/zenodo.15301820). Not plant energy-management deployment.",
+  "primary_dataset": "UCI hydraulic systems efficiency factor SE",
+  "temporal_heldout": {
+    "n": 331,
+    "mae": 0.3632151607047756,
+    "rmse": 0.47005459652206055,
+    "lower_interval_coverage": 0.9697885196374623,
+    "conformal_q": 0.9748668235541729
+  },
+  "leave_one_cooler_out": {
+    "3": {
+      "n": 732,
+      "mae": 8.949374288566757
+    },
+    "20": {
+      "n": 732,
+      "mae": 0.3233767959684159
+    },
+    "100": {
+      "n": 741,
+      "mae": 0.538616195419133
+    }
+  },
+  "operational_replay": {
+    "mean_infer_latency_ms": 0.004406444108775033,
+    "efficiency_low_alerts": 0,
+    "true_low_efficiency_steps": 0,
+    "recall_low_efficiency": 0.0,
+    "false_alert_rate": 0.0,
+    "drift_mae_ratio": 0.28525628750659965
+  },
+  "external_validation": {
+    "opsd_heat_pump": {
+      "dataset": "OPSD household_data heat_pump series DE_KN_residential1_heat_pump",
+      "n": 2378,
+      "mae": 3179.819113177325,
+      "rmse": 3335.1141838178482
+    },
+    "centrifugal_pump_zenodo": {
+      "A_2024-06-11.csv": {
+        "n": 21429,
+        "anomaly_rate": 0.1875495823416865,
+        "mean_anomaly_score": 0.5496415980281859
+      },
+      "B_2024-04-10.csv": {
+        "n": 4981,
+        "anomaly_rate": 1.0,
+        "mean_anomaly_score": 0.7433758142031129
+      },
+      "C_2024-04-10.csv": {
+        "n": 4981,
+        "anomaly_rate": 1.0,
+        "mean_anomaly_score": 0.7433758142031129
+      }
+    }
+  }
+}
