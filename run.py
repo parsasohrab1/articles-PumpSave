@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-import json
+"""Entry point: download data, evaluate, write results.json and figures."""
+import subprocess
+import sys
 from pathlib import Path
-r=json.load(open(Path(__file__).parent/'results'/'results.json'))
-print(r['trl_claim'])
-print('heldout_mae', r['temporal_heldout']['mae'])
+
+ROOT = Path(__file__).resolve().parent
+script = ROOT / "scripts" / "run_all.py"
+raise SystemExit(subprocess.call([sys.executable, str(script)]))

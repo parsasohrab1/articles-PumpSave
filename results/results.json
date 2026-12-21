@@ -1,59 +1,70 @@
 {
   "product": "pumpsave",
-  "trl_claim": "TRL5 \u2014 integrated prototype validated on real UCI hydraulic-systems efficiency signals (SE/CE/CP) in a relevant operational-replay environment (cycle-stream efficiency lower-bound alerts with latency/drift/failure-case reporting), with external validation on OPSD household heat-pump load and CIRA centrifugal-pump operating days (Zenodo 10.5281/zenodo.15301820). Not plant energy-management deployment.",
-  "primary_dataset": "UCI hydraulic systems efficiency factor SE",
+  "maturity_level": 5,
+  "maturity_claim": "maturity level 5 \u2014 integrated prototype validated on real UCI hydraulic-systems efficiency signals (SE/CE/CP) in a cycle-stream operational-replay environment (conformal lower-bound efficiency alerts with latency, drift, and failure-case reporting), with external method-transfer checks on OPSD household heat-pump load and CIRA centrifugal-pump operating-day CSVs (Zenodo 10.5281/zenodo.15301820). Not plant energy-management deployment.",
+  "primary_dataset": "UCI hydraulic systems efficiency factor SE (condition monitoring)",
   "temporal_heldout": {
-    "n": 331,
-    "mae": 0.3632151607047756,
-    "rmse": 0.47005459652206055,
-    "lower_interval_coverage": 0.9697885196374623,
-    "conformal_q": 0.9748668235541729
+    "n": 330,
+    "mae": 0.17371381118881177,
+    "rmse": 0.44392048647633425,
+    "lower_interval_coverage": 0.9727272727272728,
+    "conformal_q": 0.4624999999999915,
+    "baselines": {
+      "persistence_mae": 0.17371381118881177,
+      "rolling_mean_mae": 1.4821249883449898,
+      "plain_ridge_mae": 1.910766716549686
+    }
   },
   "leave_one_cooler_out": {
     "3": {
-      "n": 732,
-      "mae": 8.949374288566757
+      "n": 731,
+      "mae": 4.309386693675681
     },
     "20": {
       "n": 732,
-      "mae": 0.3233767959684159
+      "mae": 0.18542228877679653
     },
     "100": {
       "n": 741,
-      "mae": 0.538616195419133
+      "mae": 0.18208112737464988
     }
-  },
-  "operational_replay": {
-    "mean_infer_latency_ms": 0.004406444108775033,
-    "efficiency_low_alerts": 0,
-    "true_low_efficiency_steps": 0,
-    "recall_low_efficiency": 0.0,
-    "false_alert_rate": 0.0,
-    "drift_mae_ratio": 0.28525628750659965
   },
   "external_validation": {
     "opsd_heat_pump": {
       "dataset": "OPSD household_data heat_pump series DE_KN_residential1_heat_pump",
-      "n": 2378,
-      "mae": 3179.819113177325,
-      "rmse": 3335.1141838178482
+      "n": 15873,
+      "method_transfer": "persistence baseline on load (not hydraulic efficiency labels)",
+      "mae": 0.6434925025201612,
+      "rmse": 0.9726185823934468
     },
     "centrifugal_pump_zenodo": {
-      "A_2024-06-11.csv": {
-        "n": 21429,
-        "anomaly_rate": 0.1875495823416865,
-        "mean_anomaly_score": 0.5496415980281859
-      },
       "B_2024-04-10.csv": {
         "n": 4981,
-        "anomaly_rate": 1.0,
-        "mean_anomaly_score": 0.7433758142031129
+        "anomaly_rate": 0.17667135113431037,
+        "mean_anomaly_score": 0.4399511260272256
       },
-      "C_2024-04-10.csv": {
-        "n": 4981,
-        "anomaly_rate": 1.0,
-        "mean_anomaly_score": 0.7433758142031129
+      "B_2024-06-11.csv": {
+        "n": 35829,
+        "anomaly_rate": 0.36704903848837533,
+        "mean_anomaly_score": 0.47918238737209595
+      },
+      "C_2024-06-11.csv": {
+        "n": 21429,
+        "anomaly_rate": 0.3276867795977414,
+        "mean_anomaly_score": 0.4935606245669386
       }
     }
+  },
+  "zenodo_record": "10.5281/zenodo.15301820",
+  "operational_replay": {
+    "mean_infer_latency_ms": 0.0012341363633126864,
+    "p95_infer_latency_ms": 0.0016950000087945245,
+    "efficiency_low_alerts": 114,
+    "true_low_efficiency_steps": 102,
+    "recall_low_efficiency": 0.9607843137254902,
+    "false_alert_rate": 0.048484848484848485,
+    "low_efficiency_threshold_se": 65.00697596153847,
+    "drift_mae_ratio": 0.8672679734304186,
+    "n_stream_cycles": 330
   }
 }
